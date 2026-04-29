@@ -1,0 +1,254 @@
+/* LAYOUT FOR MAIN CONTENT */
+body {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100vh;
+  margin: 0 auto;
+}
+main {
+  display: grid;
+  row-gap: 1rem;
+}
+main > *:not(:first-child) {
+  margin: 0 1rem;
+}
+main {
+  grid-template-rows: min-content min-content 1fr min-content;
+}
+#instruction main {
+  grid-template-rows: min-content min-content min-content 1fr min-content;
+}
+
+#frontpage main {
+  display: grid;
+  grid-template-columns: 1fr minmax(300px, 1200px) 1fr;
+}
+
+#frontpage main > * {
+  grid-column: 2/3;
+}
+#frontpage .fullwidth {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: 1fr minmax(300px, 1200px) 1fr;
+}
+#frontpage .fullwidth > * {
+  grid-column: 2/3;
+}
+#instruction main,
+#register main {
+  display: grid;
+  row-gap: 1rem;
+}
+
+#instruction main > *:not(:first-child),
+#register main > *:not(:first-child) {
+  margin: 0 1rem;
+}
+
+.kartofel2 {
+  animation: kartofel ease-out both;
+  animation-timeline: view();
+  animation-range: 0% 90%;
+}
+
+@keyframes kartofel {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+/* LAYOUT FOR HEADER AND FOOTER */
+footer {
+  display: grid;
+  grid-template-columns: 1fr minmax(300px, 1200px) 1fr;
+}
+
+header {
+  grid-row: 1;
+  display: grid;
+  grid-template-columns: 1fr minmax(300px, 1200px) 1fr;
+}
+header nav,
+footer nav {
+  grid-column: 2 / 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+header nav > * {
+  flex: 1;
+}
+nav ul {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+header ul {
+  height: 100%;
+  width: clamp(175px, 50%, 300px);
+}
+footer ul {
+  flex-direction: column;
+  padding-left: 1rem;
+}
+
+/* LAYOUT FOR SECTIONS */
+
+@media (width > 600px) {
+  #instruction > main,
+  #register > main {
+    grid-template-columns: 5fr 3fr;
+    grid-template-rows:
+      auto
+      auto 1fr auto;
+  }
+
+  .qr {
+    order: 1;
+  }
+
+  h1 {
+    grid-column: 1 / -1;
+  }
+}
+
+/*index*/
+
+.advalse {
+  background-color: #ed7933;
+  background-color: light-dark(#ed7933, #b64c0d);
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 12px;
+}
+#frontpage svg :first-child {
+  align-items: center;
+  gap: 20px;
+}
+#frontpage svg :nth-child(2) {
+  align-items: center;
+  gap: 20px;
+}
+
+.grid-1 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: 1fr 1fr;
+  gap: 70px;
+  padding: 70px;
+}
+
+.div1 {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.div3 {
+  height: 70ch;
+}
+
+img {
+  width: 300px;
+  height: auto;
+  margin-left: 5px;
+}
+.grid-1 div:nth-child(1) {
+  background: light-dark(#ed7933, #b64c0d);
+}
+
+.grid-1 div:nth-child(2) {
+  background: light-dark(#965c30, #6b3a1e);
+}
+
+.grid-1 div:nth-child(3) {
+  background: light-dark(#ed7933, #b64c0d);
+}
+
+.fk {
+  margin: 10px;
+  width: 25cap;
+}
+
+.gk_button {
+  width: 600px;
+  height: 30px;
+  background: light-dark(#965c30, #6b3a1e);
+  color: light-dark(#ffffff, #d0d0d0);
+  font-size: large;
+  border-color: light-dark(#ffecc9, #695736);
+  border-radius: 2ch;
+}
+
+.logo {
+  height: 100px;
+}
+
+/* register */
+.kontakt:has(input:required) label::after {
+  content: "*";
+  color: red;
+}
+
+.kontakt:has(:user-invalid) input {
+  outline: 3px solid #f005;
+  border-color: darkred;
+}
+
+.kontakt label {
+  color: light-dark(black, #d0d0d0);
+}
+
+.legend {
+  color: light-dark(black, #d0d0d0);
+}
+
+.ikoner {
+  display: flex;
+  gap: 30px;
+}
+
+/*forside*/
+#Ls_mere {
+  margin-left: 50ch;
+}
+
+/*popover*/
+#mypopover {
+  border: none;
+  padding: 2rem;
+  border-radius: 2rem;
+  max-width: 700px;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+#mypopover button.icon {
+  background: none;
+  border: none;
+  float: right;
+  cursor: pointer;
+  filter: grayscale();
+}
+
+#mypopover::backdrop {
+  background: #b64b0d8f;
+}
+#mypopover h4 {
+  margin-top: 0;
+}
+
+#mypopover p {
+  color: #6b3a1e;
+}
+
+#mypopover button.primary {
+  width: 100%;
+}
